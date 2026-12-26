@@ -96,14 +96,6 @@ IMAGES = {
             "target": "s390x-ibm-linux-gnu",
         },
     ],
-    "manylinux_2_31": [
-        {
-            "arch": "riscv64",
-            "ct_ng_version": "crosstool-ng-1.27.0",
-            "toolchain_os": TOOLCHAIN_OS,
-            "target": "riscv64-unknown-linux-gnu",
-        },
-    ],
     "manylinux_2_36": [
         {
             "arch": "loongarch64",

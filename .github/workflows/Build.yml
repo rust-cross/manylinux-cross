@@ -165,8 +165,6 @@ jobs:
           manylinux: manylinux_2_28
         - arch: ppc64le
           manylinux: manylinux_2_28
-        - arch: riscv64
-          manylinux: manylinux_2_31
         - arch: loongarch64
           manylinux: manylinux_2_36
         - arch: riscv64
