@@ -184,6 +184,9 @@ jobs:
     name: Build - ${{ matrix.os.arch }} - ${{ matrix.platform.manylinux }}_${{ matrix.platform.arch }}
     if: ${{ needs.setup.outputs.run-build != 'false' }}
     needs: [setup]
+    permissions:
+      contents: read
+      packages: write  # needed to push images to ghcr.io
     runs-on: ${{ matrix.os.label }}
     strategy:
       fail-fast: ${{ needs.setup.outputs.fail-fast != 'false' }}
