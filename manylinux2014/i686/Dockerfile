@@ -41,6 +41,9 @@ RUN apt-get update && \
 # Install crosstool-ng
 RUN curl -Lf https://github.com/crosstool-ng/crosstool-ng/archive/02d1503f6769be4ad8058b393d4245febced459f.tar.gz | tar xzf - && \
     cd crosstool-ng-02d1503f6769be4ad8058b393d4245febced459f && \
+    curl -Lf https://github.com/crosstool-ng/crosstool-ng/pull/2579.patch | patch -Np1 && \
+    sed -i "s|^mirrors=.*|mirrors='https://distfiles.macports.org/cloog https://sources.buildroot.net'|" packages/cloog/package.desc && \
+    sed -i 's|https://invisible-mirror.net/archives/ncurses ||' packages/ncurses/package.desc && \
     ./bootstrap && \
     ./configure --prefix=/usr/local && \
     make -j4 && \
