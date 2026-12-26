@@ -165,8 +165,6 @@ jobs:
           manylinux: manylinux_2_28
         - arch: ppc64le
           manylinux: manylinux_2_28
-        - arch: riscv64
-          manylinux: manylinux_2_31
         - arch: loongarch64
           manylinux: manylinux_2_36
         - arch: riscv64
@@ -186,6 +184,9 @@ jobs:
     name: Build - ${{ matrix.os.arch }} - ${{ matrix.platform.manylinux }}_${{ matrix.platform.arch }}
     if: ${{ needs.setup.outputs.run-build != 'false' }}
     needs: [setup]
+    permissions:
+      contents: read
+      packages: write  # needed to push images to ghcr.io
     runs-on: ${{ matrix.os.label }}
     strategy:
       fail-fast: ${{ needs.setup.outputs.fail-fast != 'false' }}
@@ -224,7 +225,7 @@ jobs:
           docker run --rm ghcr.io/${{ github.repository_owner }}/${{ matrix.platform.manylinux }}-cross:${{ matrix.platform.arch }}-${{ matrix.os.arch }} \
             bash -c 'pip3 --version'
           docker run --rm ghcr.io/${{ github.repository_owner }}/${{ matrix.platform.manylinux }}-cross:${{ matrix.platform.arch }}-${{ matrix.os.arch }} \
-            bash -c 'for VER in 3.9 3.10 3.11 3.12 3.13 3.14; do "python$VER" -m pip --version || exit 1; done'
+            bash -c 'for VER in 3.9 3.10 3.11 3.12 3.13 3.14 3.15; do "python$VER" -m pip --version || exit 1; done'
           docker run --rm ghcr.io/${{ github.repository_owner }}/${{ matrix.platform.manylinux }}-cross:${{ matrix.platform.arch }}-${{ matrix.os.arch }} \
             bash -c 'for VER in 3.9 3.10; do "pypy$VER" -m pip --version || exit 1; done'
       - name: Build and push multiarch image
