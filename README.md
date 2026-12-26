@@ -13,43 +13,43 @@ supports both x86_64(amd64) and aarch64(arm64) architectures.
 
 Docker image repository: [messense/manylinux2014-cross], based on Ubuntu 22.04 with **GCC 4.8.5**.
 
-| Architecture |      Tag        |          Target Python                     |       Host Python      |
-| ------------ | --------------- | ------------------------------------------ | ---------------------- |
-| x86_64       | x86_64          | Copied from manylinux2014_x86_64           | Python 3.9 - 3.15      |
-| i686         | i686            | Copied from manylinux2014_i686             | Python 3.9 - 3.15      |
-| aarch64      | aarch64         | Copied from manylinux2014_aarch64          | Python 3.9 - 3.15      |
-| armv7l       | armv7l / armv7  | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
-| s390x        | s390x           | Copied from manylinux2014_s390x            | Python 3.9 - 3.15      |
-| ppc64        | ppc64           | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
-| ppc64le      | ppc64le         | Copied from manylinux2014_ppc64le          | Python 3.9 - 3.15      |
+| Architecture |      Tag        |          Target Python                      |       Host Python      |
+| ------------ | --------------- | ------------------------------------------- | ---------------------- |
+| x86_64       | x86_64          | Copied from manylinux2014_x86_64            | Python 3.10 - 3.15     |
+| i686         | i686            | Copied from manylinux2014_i686              | Python 3.10 - 3.15     |
+| aarch64      | aarch64         | Copied from manylinux2014_aarch64           | Python 3.10 - 3.15     |
+| armv7l       | armv7l / armv7  | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
+| s390x        | s390x           | Copied from manylinux2014_s390x             | Python 3.10 - 3.15     |
+| ppc64        | ppc64           | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
+| ppc64le      | ppc64le         | Copied from manylinux2014_ppc64le           | Python 3.10 - 3.15     |
 
 ## manylinux_2_28
 
 Docker image repository: [messense/manylinux_2_28-cross], based on Ubuntu 22.04 with **GCC 7.5.0**.
 
-| Architecture |      Tag        |          Target Python                     |       Host Python      |
-| ------------ | --------------- | ------------------------------------------ | ---------------------- |
-| x86_64       | x86_64          | Copied from manylinux_2_28_x86_64          | Python 3.9 - 3.15      |
-| aarch64      | aarch64         | Copied from manylinux_2_28_aarch64         | Python 3.9 - 3.15      |
-| armv7l       | armv7l / armv7  | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
-| s390x        | s390x           | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
-| ppc64le      | ppc64le         | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
+| Architecture |      Tag        |          Target Python                      |       Host Python      |
+| ------------ | --------------- | ------------------------------------------- | ---------------------- |
+| x86_64       | x86_64          | Copied from manylinux_2_28_x86_64           | Python 3.10 - 3.15     |
+| aarch64      | aarch64         | Copied from manylinux_2_28_aarch64          | Python 3.10 - 3.15     |
+| armv7l       | armv7l / armv7  | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
+| s390x        | s390x           | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
+| ppc64le      | ppc64le         | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
 
 ## manylinux_2_36
 
 Docker image repository: [messense/manylinux_2_36-cross], based on Ubuntu 22.04 with **GCC 14.2.0**.
 
-| Architecture |      Tag        |          Target Python                     |       Host Python      |
-| ------------ | --------------- | ------------------------------------------ | ---------------------- |
-| loongarch64  | loongarch64     | `/opt/python/cp3[9-15]`, built from source | Python 3.9 - 3.15      |
+| Architecture |      Tag        |          Target Python                      |       Host Python      |
+| ------------ | --------------- | ------------------------------------------- | ---------------------- |
+| loongarch64  | loongarch64     | `/opt/python/cp3[10-15]`, built from source | Python 3.10 - 3.15     |
 
 ## manylinux_2_39
 
 Docker image repository: [messense/manylinux_2_39-cross], based on Ubuntu 22.04 with **GCC 14.2.0**.
 
-| Architecture |      Tag        |          Target Python                     |       Host Python      |
-| ------------ | --------------- | ------------------------------------------ | ---------------------- |
-| riscv64      | riscv64         | Copied from manylinux_2_39_riscv64         | Python 3.9 - 3.15      |
+| Architecture |      Tag        |          Target Python                      |       Host Python      |
+| ------------ | --------------- | ------------------------------------------- | ---------------------- |
+| riscv64      | riscv64         | Copied from manylinux_2_39_riscv64          | Python 3.10 - 3.15     |
 
 ## Environment variables
 

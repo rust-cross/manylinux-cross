@@ -105,7 +105,6 @@ ENV S390X_UNKNOWN_LINUX_GNU_OPENSSL_DIR=/usr/s390x-ibm-linux-gnu/
 RUN add-apt-repository -y ppa:deadsnakes/ppa && \
     apt-get update && \
     apt-get install -y \
-    python3.9 python3.9-venv python3.9-dev \
     python3.11 python3.11-venv python3.11-dev \
     python3.12 python3.12-venv python3.12-dev \
     python3.13 python3.13-venv python3.13-dev \
@@ -114,9 +113,6 @@ RUN add-apt-repository -y ppa:deadsnakes/ppa && \
     python3 python3-venv python3-dev python-is-python3
 
 RUN if [ "$(uname -m)" = "x86_64" ]; then export PYPY_ARCH="linux64"; else export PYPY_ARCH="aarch64"; fi && \
-    mkdir -p /usr/local/pypy/pypy3.9 && \
-    curl -sqL https://downloads.python.org/pypy/pypy3.9-v7.3.12-$PYPY_ARCH.tar.bz2 | tar xjf - -C /usr/local/pypy/pypy3.9 --strip-components=1 && \
-    ln -s /usr/local/pypy/pypy3.9/bin/pypy /usr/local/bin/pypy3.9 && \
     mkdir -p /usr/local/pypy/pypy3.10 && \
     curl -sqL https://downloads.python.org/pypy/pypy3.10-v7.3.12-$PYPY_ARCH.tar.bz2 | tar xjf - -C /usr/local/pypy/pypy3.10 --strip-components=1 && \
     ln -s /usr/local/pypy/pypy3.10/bin/pypy /usr/local/bin/pypy3.10
@@ -124,12 +120,8 @@ RUN if [ "$(uname -m)" = "x86_64" ]; then export PYPY_ARCH="linux64"; else expor
 COPY --from=manylinux /opt/_internal /opt/_internal
 COPY --from=manylinux /opt/python /opt/python
 
-RUN for VER in 3.9 3.10 3.11 3.12 3.13 3.14 3.15; do \
+RUN for VER in 3.10 3.11 3.12 3.13 3.14 3.15; do \
         case $VER in \
-            3.9) \
-                curl -sS https://bootstrap.pypa.io/pip/$VER/get-pip.py | "python$VER"; \
-                curl -sS https://bootstrap.pypa.io/pip/$VER/get-pip.py | "pypy$VER"; \
-                ;; \
             3.10) \
                 curl -sS https://bootstrap.pypa.io/get-pip.py | "python$VER"; \
                 curl -sS https://bootstrap.pypa.io/get-pip.py | "pypy$VER"; \
