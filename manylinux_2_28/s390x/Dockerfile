@@ -53,7 +53,7 @@ RUN mkdir build && \
     cd build && \
     cp /tmp/toolchain.config .config && \
     export CT_ALLOW_BUILD_AS_ROOT_SURE=1 && \
-    ct-ng build || { tail -n 500 build.log; exit $ERRCODE; } && \
+    ct-ng build || { tail -n 500 build.log; exit 1; } && \
     cd .. && \
     rm -rf build
 
