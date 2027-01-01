@@ -26,7 +26,7 @@ jobs:
           manylinux: ${{ matrix.manylinux }}
           args: -i python${{ matrix.python.version }} --release --out dist -m pyo3-test/Cargo.toml
       - name: Upload wheels
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: wheels-maturin
           path: dist
@@ -112,7 +112,7 @@ jobs:
             auditwheel-symbols "$whl"
           done
       - name: Upload wheels
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: wheels-setuptools-rust
           path: dist
